@@ -17,3 +17,11 @@ _We cannot perform this migration on `A` as it should not know about the existen
 3. `B(A)` becomes `B` by copying all members and methods from `A`.
 
 _If we can copy over the member definitions such that they point to the same state variable in the record then this will continue to work without any migration_
+
+4. Migrations where a name is shadowed e.g. `A` contains `name` as well as `B`.  This works fine, until `A` is migrated to remove `name` (or rename it to something else) which will cause `B` to stop working.
+
+## Possible solutions
+
+There is an argument to be made that the saved state variables of a class should be private and therefore subclasses cannot make any use of knowledge about their existence.
+
+
