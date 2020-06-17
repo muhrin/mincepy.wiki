@@ -1,3 +1,5 @@
+# Migration Hell
+
 This page collects a bunch of ideas I've been going over for how to support migrations, particularly where there is a type hierarchy.
 
 Let `A`, `B(A)`, `C(B)`, `D(A)` be classes where brackets indicate inheriting from.
@@ -11,3 +13,7 @@ _This is relatively easy as even if there are unnecessary members in the saved s
 2. Assume `B` and `D` contain a `name` member that had previous been migrated from being called `person_name`.  This is then unified and moved into `A` such that they now both inherit it.
 
 _We cannot perform this migration on `A` as it should not know about the existence of `B` or `D`, so `A` would just set the corresponding entry in the saved state to `None`.  Migrations can be added to `B` and `D` to set the name field to the `name` they store however, this is fragile as a new version of `A` may appear containing a different label (not `name`) or even get rid of it entirely._
+
+3. `B(A)` becomes `B` by copying all members and methods from `A`.
+
+_If we can copy over the member definitions such that they point to the same state variable in the record then this will continue to work without any migration_
