@@ -12,7 +12,7 @@ _This is relatively easy as even if there are unnecessary members in the saved s
 
 2. Assume `B` and `D` contain a `name` member that had previous been migrated from being called `person_name`.  This is then unified and moved into `A` such that they now both inherit it.
 
-_We cannot perform this migration on `A` as it should not know about the existence of `B` or `D`, so `A` would just set the corresponding entry in the saved state to `None`.  Migrations can be added to `B` and `D` to set the name field to the `name` they store however, this is fragile as a new version of `A` may appear containing a different label (not `name`) or even get rid of it entirely._
+_We cannot perform this migration on `A` as it should not know about the existence of `B` or `D`, so `A` would just set the corresponding entry in the saved state to `None`.  Migrations can be added to `B` and `D` to set the name field to the `name` they store however, this is fragile as a new version of `A` may appear containing a different label (not `name`) or even get rid of it entirely.  If all migrations are applied to `A` first then the migrations on `B` and `D` would no longer work._
 
 3. `B(A)` becomes `B` by copying all members and methods from `A`.
 
